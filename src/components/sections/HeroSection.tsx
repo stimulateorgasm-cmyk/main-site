@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Send, Youtube, Instagram, ChevronsDown } from 'lucide-react';
-import heroPhoto from '@/assets/hero-photo.png';
+import heroPhoto from '@/assets/hero-photo.webp';
 import { reachGoal } from '@/lib/ym';
 
 const socialLinks = [{
@@ -21,8 +21,9 @@ export function HeroSection() {
       {/* Mobile - Full-screen photo background */}
       <div className="lg:hidden absolute inset-0 z-0 hero-mobile-bg">
         <img
-          src={heroPhoto}
+          src={heroPhoto} width="914" height="1824"
           alt="Антон Шумкин"
+          sizes="100vw"
           className="w-full h-full object-cover object-top"
         />
         {/* Gradient: dark at top for title, transparent middle for photo, dark at bottom for text */}
@@ -83,14 +84,15 @@ export function HeroSection() {
       {/* Right side - Image with overlay (desktop) */}
       <div className="hidden lg:flex w-1/2 relative">
         {/* Hero image */}
-        <img 
-          src={heroPhoto} 
-          alt="Антон Шумкин" 
+        <img fetchpriority="high"
+          src={heroPhoto} width="914" height="1824"
+          alt="Антон Шумкин"
+          sizes="50vw"
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
         {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-black/20" />
-        
+
         {/* Social links - vertical on right */}
         <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-4">
           {socialLinks.map(social => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" onClick={() => reachGoal('click_social', { platform: social.label })} className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-colors">
@@ -111,8 +113,8 @@ export function HeroSection() {
 
       {/* Centered "ВНИЗ" button - positioned at the center of the entire screen */}
       <div className="hidden lg:flex absolute left-[55%] -translate-x-1/2 bottom-8 z-20">
-        <a 
-          href="#principles" 
+        <a
+          href="#principles"
           className="flex flex-col items-center gap-2 text-white hover:text-white/80 transition-colors cursor-pointer group"
         >
           <span className="text-sm font-medium tracking-[0.3em]" style={{

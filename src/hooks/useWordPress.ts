@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { WPPage, fetchPages, findHomePage, findPageBySlug, WP_CONFIG } from '@/config/wordpress';
 
 interface WordPressData {
@@ -13,30 +13,17 @@ interface WordPressData {
 }
 
 export function useWordPress(): WordPressData {
-  const [pages, setPages] = useState<WPPage[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function loadPages() {
-      try {
-        const fetchedPages = await fetchPages();
-        setPages(fetchedPages);
-      } catch (err) {
-        setError('Не удалось загрузить контент');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    loadPages();
-  }, []);
+  const { data: pages = [], isLoading, error } = useQuery({
+    queryKey: ['wordpress', 'pages'],
+    queryFn: fetchPages,
+    staleTime: 15 * 60 * 1000,
+  });
 
   const homePage = findHomePage(pages);
   const successPage = findPageBySlug(pages, WP_CONFIG.pages.success);
   const infoPage = findPageBySlug(pages, WP_CONFIG.pages.info);
   const shopPage = findPageBySlug(pages, WP_CONFIG.pages.shop);
-  
+
   const coursePages = WP_CONFIG.courses
     .map(slug => findPageBySlug(pages, slug))
     .filter((page): page is WPPage => page !== undefined);
@@ -44,11 +31,11 @@ export function useWordPress(): WordPressData {
   return {
     pages,
     homePage,
-    successPage,
     infoPage,
     shopPage,
+    successPage,
     coursePages,
     isLoading,
-    error,
+    error: error ? 'Не удалось загрузить контент' : null,
   };
 }

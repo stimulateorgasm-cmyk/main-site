@@ -1,5 +1,5 @@
-import lineStep from "@/assets/line-step.png"
-import lineStepTablet from "@/assets/line-step-tablet.png"
+import lineStep from "@/assets/line-step.webp"
+import lineStepTablet from "@/assets/line-step-tablet.webp"
 
 const steps = [
   { num: "1", name: "Решиться", text: "Изменения начинаются тогда, когда вы приняли решение что-то менять. Это может быть четкий запрос или пока лишь смутное интуитивное ощущение." },
@@ -17,10 +17,10 @@ export default function HowItWorks() {
         <div className="relative">
           {/* Hand-drawn line background */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none opacity-40">
-            <img src={lineStep} alt="" className="w-full h-full object-contain" />
+            <img src={lineStep} width="1438" height="2097" alt="" className="w-full h-full object-contain" />
           </div>
           <div className="block lg:hidden absolute inset-0 pointer-events-none opacity-40">
-            <img src={lineStepTablet} alt="" className="w-full h-full object-contain" />
+            <img src={lineStepTablet} width="981" height="2751" alt="" className="w-full h-full object-contain" />
           </div>
 
           {/* Steps */}

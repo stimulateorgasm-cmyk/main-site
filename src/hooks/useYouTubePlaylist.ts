@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 export interface YouTubeVideo {
   id: string;
@@ -7,8 +7,6 @@ export interface YouTubeVideo {
 }
 
 const PLAYLIST_ID = 'PL9BMoniwHU3XenPtXq4CIacZtkdOiRrPS';
-const CACHE_KEY = 'yt_reviews_cache';
-const CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 const FALLBACK_VIDEOS: YouTubeVideo[] = [
   { id: 'DcvevQfdzuk', title: 'Больше энергии и меньше страхов: отзыв после 5 сессий', publishedAt: '2024-01-15' },
@@ -27,34 +25,6 @@ const FALLBACK_VIDEOS: YouTubeVideo[] = [
   { id: 'CTu7Z-oElT0', title: 'Страх осуждения и отвержения. Отзыв после одной консультации', publishedAt: '2024-01-02' },
   { id: 'vK_NP9NbDPQ', title: 'Страх ошибки. Отзыв через месяц после консультации', publishedAt: '2024-01-01' },
 ];
-
-interface CacheData {
-  videos: YouTubeVideo[];
-  timestamp: number;
-}
-
-function getCached(): YouTubeVideo[] | null {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    if (!raw) return null;
-    const data: CacheData = JSON.parse(raw);
-    if (Date.now() - data.timestamp < CACHE_TTL) {
-      return data.videos;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function setCache(videos: YouTubeVideo[]) {
-  try {
-    const data: CacheData = { videos, timestamp: Date.now() };
-    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-  } catch {
-    // localStorage full or unavailable
-  }
-}
 
 async function fetchPlaylist(apiKey: string): Promise<YouTubeVideo[]> {
   const allVideos: YouTubeVideo[] = [];
@@ -91,35 +61,22 @@ async function fetchPlaylist(apiKey: string): Promise<YouTubeVideo[]> {
   return allVideos;
 }
 
+const API_KEY = 'AIzaSyADmp4RhpTeko97eaUFXPly2-dxONHg50o';
+
 export function useYouTubePlaylist() {
-  const [videos, setVideos] = useState<YouTubeVideo[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: videos = [], isLoading } = useQuery({
+    queryKey: ['youtube', 'playlist', PLAYLIST_ID],
+    queryFn: () => fetchPlaylist(API_KEY),
+    staleTime: 24 * 60 * 60 * 1000, // 24 hours
+    gcTime: 7 * 24 * 60 * 60 * 1000, // keep in cache for 7 days
+    retry: 1,
+  });
 
-  useEffect(() => {
-    const cached = getCached();
-    if (cached) {
-      setVideos(cached);
-      setLoading(false);
-      return;
-    }
+  // If fetch fails or no API key, fallback
+  const resolvedVideos = API_KEY ? videos : FALLBACK_VIDEOS;
 
-    const apiKey = 'AIzaSyADmp4RhpTeko97eaUFXPly2-dxONHg50o';
-    if (!apiKey) {
-      setVideos(FALLBACK_VIDEOS);
-      setLoading(false);
-      return;
-    }
-
-    fetchPlaylist(apiKey)
-      .then((vids) => {
-        setCache(vids);
-        setVideos(vids);
-      })
-      .catch(() => {
-        setVideos(FALLBACK_VIDEOS);
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  return { videos, loading };
+  return {
+    videos: resolvedVideos.length > 0 ? resolvedVideos : FALLBACK_VIDEOS,
+    loading: isLoading,
+  };
 }

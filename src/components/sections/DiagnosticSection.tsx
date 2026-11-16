@@ -1,5 +1,6 @@
 import { useInView } from '@/hooks/useInView';
 import { useScrollGoal } from '@/hooks/useScrollGoal';
+import { YouTubeFacade } from '@/components/YouTubeFacade';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, Video } from 'lucide-react';
 import { reachGoal } from '@/lib/ym';
@@ -33,15 +34,7 @@ export function DiagnosticSection() {
               </div>
               
               {/* Video placeholder */}
-              <div className="aspect-video rounded-xl overflow-hidden">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/GYDAMcwz08c"
-                  title="Про диагностики"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
+              <YouTubeFacade videoId="GYDAMcwz08c" title="Про диагностики" />
             </div>
           </div>
 

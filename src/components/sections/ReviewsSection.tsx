@@ -1,3 +1,5 @@
+import { SectionLayout } from '@/components/SectionLayout';
+import { YouTubeFacade } from '@/components/YouTubeFacade';
 import { useInView } from '@/hooks/useInView';
 import { useScrollGoal } from '@/hooks/useScrollGoal';
 import { Send } from 'lucide-react';
@@ -13,8 +15,8 @@ export function ReviewsSection() {
   const { videos, loading } = useYouTubePlaylist();
 
   return (
-    <section id="reviews" className="py-10 md:py-12 lg:py-16 bg-secondary/30" ref={ref}>
-      <div className="container-wide">
+    <SectionLayout id="reviews" className="bg-secondary/30" container="wide">
+      <div ref={ref}>
         <h2
           className={`font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-8 transition-all duration-700 ${
             isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -40,16 +42,7 @@ export function ReviewsSection() {
                 {videos.map((video) => (
                   <CarouselItem key={video.id} className="basis-full sm:basis-1/2">
                     <div className="p-1">
-                      <div className="aspect-video rounded-xl overflow-hidden bg-background border border-border shadow-sm">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${video.id}`}
-                          title={video.title}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          className="w-full h-full"
-                          loading="lazy"
-                        />
-                      </div>
+                      <YouTubeFacade videoId={video.id} title={video.title} className="bg-background border border-border shadow-sm" />
                       <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{video.title}</p>
                     </div>
                   </CarouselItem>
@@ -74,6 +67,6 @@ export function ReviewsSection() {
           </Button>
         </div>
       </div>
-    </section>
+    </SectionLayout>
   );
 }

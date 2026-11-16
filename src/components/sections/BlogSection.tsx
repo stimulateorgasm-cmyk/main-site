@@ -1,7 +1,9 @@
 import { useInView } from '@/hooks/useInView';
+import { YouTubeFacade } from '@/components/YouTubeFacade';
 import { useVcRuArticles } from '@/hooks/useVcRuArticles';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ARTICLES, articlePath } from '@/seo/articles';
 import { 
   Carousel, 
   CarouselContent, 
@@ -9,7 +11,7 @@ import {
   CarouselPrevious, 
   CarouselNext 
 } from '@/components/ui/carousel';
-import { Send, Youtube } from 'lucide-react';
+import { Send, Youtube, FileText } from 'lucide-react';
 import { reachGoal } from '@/lib/ym';
 
 const videos = [
@@ -53,6 +55,8 @@ export function BlogSection() {
   const { ref, isInView } = useInView();
   const { articles, isLoading } = useVcRuArticles();
 
+  const siteArticles = ARTICLES.filter((a) => !a.draft);
+
   return (
     <section id="blog" className="py-10 md:py-12 lg:py-16" ref={ref}>
       <div className="container-narrow">
@@ -79,13 +83,7 @@ export function BlogSection() {
             {videos.map((video) => (
               <div key={video.id}>
                 <div className="aspect-video rounded-xl overflow-hidden mb-3">
-                  <iframe
-                    className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${video.embedId}`}
-                    title={video.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+                  <YouTubeFacade videoId={video.embedId} title={video.title} />
                 </div>
                 <p className="text-foreground font-medium text-sm line-clamp-2">
                   {video.title}
@@ -207,6 +205,49 @@ export function BlogSection() {
             </Carousel>
           )}
         </div>
+
+        {/* Articles on this site */}
+        {siteArticles.length > 0 && (
+          <div
+            className={`pt-12 transition-all duration-700 delay-300 ${
+              isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+          >
+            <h3 className="font-display text-xl font-semibold mb-6">Статьи на сайте:</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {siteArticles.map((a) => (
+                <a
+                  key={a.slug}
+                  href={articlePath(a.slug)}
+                  className="group bg-background border border-border rounded-xl overflow-hidden hover:border-primary/30 transition-colors block h-full"
+                >
+                  <div className="aspect-video bg-muted overflow-hidden">
+                    {a.cover ? (
+                      <img
+                        src={a.cover}
+                        alt={a.coverAlt ?? a.excerpt}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
+                        <FileText className="w-8 h-8 text-primary/20" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <Badge variant="secondary" className="mb-3 text-xs">
+                      strah.fun
+                    </Badge>
+                    <h4 className="font-display font-semibold group-hover:text-primary transition-colors line-clamp-2">
+                      {a.excerpt}
+                    </h4>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

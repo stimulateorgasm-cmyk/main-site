@@ -2,6 +2,7 @@ import { Send, Youtube, Instagram, LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ComponentType } from 'react';
 import { reachGoal } from '@/lib/ym';
+import { ARTICLES, articlePath } from '@/seo/articles';
 
 // VK icon component
 const VkIcon = ({ size = 18 }: { size?: number }) => (
@@ -33,6 +34,8 @@ const navLinks = [
 ];
 
 export function Footer() {
+  const publishedArticles = ARTICLES.filter((a) => !a.draft);
+
   return (
     <footer className="section-dark py-12 md:py-16">
       <div className="container max-w-[1200px] mx-auto px-4">
@@ -95,6 +98,25 @@ export function Footer() {
             )
           ))}
         </nav>
+
+        {/* Articles */}
+        {publishedArticles.length > 0 && (
+          <nav className="mb-10">
+            <h3 className="text-sm font-semibold text-white/90 text-center mb-4">Статьи</h3>
+            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+              {publishedArticles.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    to={articlePath(a.slug)}
+                    className="text-sm text-white/70 hover:text-white transition-colors"
+                  >
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         {/* Contacts and requisites - 3 column layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-sm">
