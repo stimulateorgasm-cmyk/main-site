@@ -10,21 +10,33 @@ import { articleBodies } from './content';
 
 // CTA на свой тест — блок в стиле карточек сайта, проверяется на кликабельность
 function TestCta({ test }: { test: Test }) {
+  const hasSecond = Boolean(test.url2 && test.name2);
   return (
     <section className="my-12 rounded-2xl bg-secondary p-6 md:p-10 text-center">
-      <a
-        href={test.url}
-        target="_blank"
-        rel="noopener"
-        onClick={() => reachGoal('article_cta_test')}
-        className="block rounded-xl p-1 text-foreground transition-opacity hover:opacity-90"
-      >
-        <p className="text-lg md:text-xl font-semibold mb-3">{test.name}</p>
-        <p className="text-foreground/80 mb-6 max-w-xl mx-auto leading-relaxed">{test.description}</p>
-        <span className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-base font-semibold text-primary-foreground">
-          Пройти тест бесплатно
-        </span>
-      </a>
+      <p className="text-lg md:text-xl font-semibold mb-3">{test.name}</p>
+      <p className="text-foreground/80 mb-6 max-w-xl mx-auto leading-relaxed">{test.description}</p>
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          href={test.url}
+          target="_blank"
+          rel="noopener"
+          onClick={() => reachGoal('article_cta_test')}
+          className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          {hasSecond ? 'Пройти тест (для женщин)' : 'Пройти тест бесплатно'}
+        </a>
+        {hasSecond && (
+          <a
+            href={test.url2}
+            target="_blank"
+            rel="noopener"
+            onClick={() => reachGoal('article_cta_test')}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Пройти тест ({test.name2})
+          </a>
+        )}
+      </div>
     </section>
   );
 }
