@@ -77,7 +77,7 @@ export function BlogSection() {
             isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <h3 className="font-display text-xl font-semibold mb-6">Видео: медитации, эфиры</h3>
+          <h3 className="font-display text-2xl font-semibold mb-6">Видео: медитации, эфиры</h3>
           
           <div className="grid md:grid-cols-2 gap-6">
             {videos.map((video) => (
@@ -139,7 +139,7 @@ export function BlogSection() {
             isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <h3 className="font-display text-xl font-semibold mb-6">Статьи на VC.ru:</h3>
+          <h3 className="font-display text-2xl font-semibold mb-6">Статьи на VC.ru</h3>
           
           {isLoading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -213,7 +213,7 @@ export function BlogSection() {
               isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <h3 className="font-display text-xl font-semibold mb-6">Статьи на сайте:</h3>
+            <h3 className="font-display text-2xl font-semibold mb-6">Статьи на сайте</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {siteArticles.map((a) => (
                 <a

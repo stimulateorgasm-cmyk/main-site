@@ -57802,9 +57802,9 @@ const ARTICLES = [
     coverAlt: "Мужчина сидит на краю кровати спиной к камере и смотрит в окно — иллюстрация к статье о психологической импотенции",
     cluster: "Сексуальные отношения, мужское и женское здоровье",
     test: {
-      name: "Тест «Мужская самооценка»",
-      url: "https://menstest.strah.fun",
-      description: "Пройти тест и увидеть, какие установки разрушают вашу уверенность и вашу сексуальность."
+      name: "Тест «Насколько ты мужчина?»",
+      url: "https://t.me/test4menbot/test?startapp=strahfun",
+      description: "Пройдите короткий тест и увидите, какие установки разрушают вашу уверенность и вашу сексуальность."
     },
     faq: [
       {
@@ -57842,10 +57842,10 @@ const ARTICLES = [
     cluster: "Сексуальные отношения, мужское и женское здоровье",
     test: {
       name: "Шкала Шумкина",
-      url: "https://shumkinscale.strah.fun",
+      url: "https://t.me/shumkinfemtestbot/test?startapp=strahfun",
       description: "Пройдите короткий тест и узнайте, что сейчас управляет влечением в вашей паре и что мешает вернуть новизну.",
       name2: "для мужчин",
-      url2: "https://shumkinscalemen.strah.fun"
+      url2: "https://t.me/test4menbot/test?startapp=strahfun"
     },
     faq: [
       {
@@ -58078,7 +58078,7 @@ const ReviewsSection = React.lazy(
   () => import("./assets/ReviewsSection-DkoFU_fE.js").then((m) => ({ default: m.ReviewsSection }))
 );
 const BlogSection = React.lazy(
-  () => import("./assets/BlogSection-Bn4etLbs.js").then((m) => ({ default: m.BlogSection }))
+  () => import("./assets/BlogSection-CkfC1Syz.js").then((m) => ({ default: m.BlogSection }))
 );
 const CoursesSection = React.lazy(
   () => import("./assets/CoursesSection-zOOTFKoC.js").then((m) => ({ default: m.CoursesSection }))

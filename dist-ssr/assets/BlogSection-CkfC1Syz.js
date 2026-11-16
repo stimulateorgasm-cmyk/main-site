@@ -140,7 +140,7 @@ function BlogSection() {
       {
         className: `mb-12 transition-all duration-700 delay-100 ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`,
         children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-xl font-semibold mb-6", children: "Видео: медитации, эфиры" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-2xl font-semibold mb-6", children: "Видео: медитации, эфиры" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid md:grid-cols-2 gap-6", children: videos.map((video) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "aspect-video rounded-xl overflow-hidden mb-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(YouTubeFacade, { videoId: video.embedId, title: video.title }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-foreground font-medium text-sm line-clamp-2", children: video.title })
@@ -194,7 +194,7 @@ function BlogSection() {
       {
         className: `transition-all duration-700 delay-300 ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`,
         children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-xl font-semibold mb-6", children: "Статьи на VC.ru:" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-2xl font-semibold mb-6", children: "Статьи на VC.ru" }),
           isLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-6", children: Array.from({ length: 4 }).map((_, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(ArticleSkeleton, {}, index)) }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
             Carousel,
             {
@@ -252,7 +252,7 @@ function BlogSection() {
       {
         className: `pt-12 transition-all duration-700 delay-300 ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`,
         children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-xl font-semibold mb-6", children: "Статьи на сайте:" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-2xl font-semibold mb-6", children: "Статьи на сайте" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-6", children: siteArticles.map((a) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "a",
             {
