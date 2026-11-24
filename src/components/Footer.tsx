@@ -145,13 +145,31 @@ export function Footer() {
         </div>
 
         {/* Legal links */}
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/50">
+        <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs text-white/50">
           <Link to="/privacy-policy" className="hover:text-white/70 transition-colors">
             Политика конфиденциальности
           </Link>
           <Link to="/user-agreement" className="hover:text-white/70 transition-colors">
             Пользовательское соглашение
           </Link>
+
+          {/* Партнёрская ссылка b17.ru — баннер 88x31 */}
+          <a
+            href="https://www.b17.ru/"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            onClick={() => reachGoal('click_b17', { partner: 'b17' })}
+            className="hover:opacity-80 transition-opacity"
+            title="Антон Шумкин на B17.ru"
+          >
+            <img
+              src="https://www.b17.ru/img/b17_88x31_b_retina.png"
+              width="88"
+              height="31"
+              alt="Антон Шумкин на B17.ru"
+              className="inline-block align-middle h-[31px] w-auto"
+            />
+          </a>
         </div>
       </div>
     </footer>
